@@ -68,7 +68,6 @@ def main():
                     marker=dict(size=15, color='red', symbol='star'), 
                     name='Your Selection')
 
-    # Using the 2026 'always' parameter
     st.plotly_chart(fig, theme="streamlit")
 
 if __name__ == '__main__':
