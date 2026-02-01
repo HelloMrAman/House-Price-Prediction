@@ -4,6 +4,7 @@ import pandas as pd
 import plotly.express as px
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score # To get accuracy
 
 # Cache the data generation so it stays consistent
 @st.cache_data
@@ -22,6 +23,11 @@ def train_model(df):
 
     model = LinearRegression()
     model.fit(X_train, y_train)
+
+    predictions = model.predict(X_test)
+    score = r2_score(y_test, predictions)
+    print(f"My actual R2 score is: {score:.2f}")
+    
     return model
 
 def main():
